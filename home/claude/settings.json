@@ -15,7 +15,7 @@
       "Read(**/*.secret)"
     ]
   },
-  "model": "opus[1m]",
+  "model": "opusplan",
   "hooks": {
     "SessionStart": [
       {
@@ -51,7 +51,8 @@
     "impeccable@impeccable": true,
     "apollo-skills@claude-plugins-official": false,
     "frontend-design@claude-plugins-official": true,
-    "github@anthropic-plugin-directory": true
+    "github@anthropic-plugin-directory": true,
+    "xcode@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "impeccable": {
@@ -66,6 +67,7 @@
       "effortLevel": "high"
     }
   },
+  "advisorModel": "opus",
   "agentPushNotifEnabled": true,
   "autoMode": {
     "environment": [

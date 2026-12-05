@@ -2,23 +2,32 @@
 
 ## Model Selection Strategy
 
-Current lineup is the Claude 5 family plus Haiku 4.5. Use the `haiku`, `sonnet`,
-and `opus` aliases (see CLAUDE.md) rather than pinned model IDs.
+Use the `haiku`, `sonnet` and `opus` aliases, never pinned model IDs.
 
-**Haiku 4.5** (`haiku` — fastest, cheapest):
-- Lightweight agents with frequent invocation
-- Pair programming and code generation
-- Worker agents in multi-agent systems
+How Opus gets pulled in:
+- Main session is `opusplan`: Sonnet by default, Opus while in plan mode.
+- The advisor tool is Opus (`advisorModel`). Call it before committing to an approach and before declaring done.
+- Custom agents set their own tier in frontmatter (see agents.md).
 
-**Sonnet 5** (`sonnet` — balanced):
-- Main development work
-- Orchestrating multi-agent workflows
-- Complex coding tasks
+**Haiku** (`haiku`): mechanical and research work.
+- Codebase search, file discovery, reading docs or logs, gathering context
+- Doc and codemap updates, formatting, renames, bulk find-and-replace
 
-**Opus 5** (`opus` — deepest reasoning; the configured default):
-- Complex architectural decisions
-- Maximum reasoning requirements
-- Research and analysis tasks
+**Sonnet** (`sonnet`): implementation.
+- Writing and fixing code, tests, build errors, routine code review
+- Orchestrating subagents
+
+**Opus** (`opus`): judgement where a mistake is expensive.
+- Architecture and system design, implementation planning
+- Security review, database/schema review
+- Debugging that hasn't converged after a couple of attempts
+
+### Passing `model` on Agent calls
+
+A per-call `model` overrides the agent's frontmatter, so:
+- Pass `model: "haiku"` when spawning Explore, Plan, or general-purpose for research-only work.
+- Pass nothing to the named custom agents; their frontmatter sets the tier.
+- Pass `model: "opus"` only for a general-purpose task that is genuinely in the Opus list above.
 
 ## Context Window Management
 
