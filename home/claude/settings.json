@@ -15,7 +15,7 @@
       "Read(**/*.secret)"
     ]
   },
-  "model": "opus[1m]",
+  "model": "opusplan",
   "hooks": {
     "SessionStart": [
       {
@@ -67,6 +67,7 @@
       "effortLevel": "high"
     }
   },
+  "advisorModel": "opus",
   "agentPushNotifEnabled": true,
   "autoMode": {
     "environment": [
