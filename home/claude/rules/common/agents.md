@@ -4,17 +4,20 @@
 
 Located in `~/.claude/agents/`:
 
-| Agent | Purpose | When to Use |
-|-------|---------|-------------|
-| planner | Implementation planning | Complex features, refactoring |
-| architect | System design | Architectural decisions |
-| tdd-guide | Test-driven development | New features, bug fixes |
-| code-reviewer | Code review | After writing code |
-| security-reviewer | Security analysis | Before commits |
-| build-error-resolver | Fix build errors | When build fails |
-| e2e-runner | E2E testing | Critical user flows |
-| refactor-cleaner | Dead code cleanup | Code maintenance |
-| doc-updater | Documentation | Updating docs |
+| Agent | Purpose | When to Use | Model |
+|-------|---------|-------------|-------|
+| planner | Implementation planning | Complex features, refactoring | opus |
+| architect | System design | Architectural decisions | opus |
+| security-reviewer | Security analysis | Before commits | opus |
+| database-reviewer | Query and schema review | Database changes | opus |
+| tdd-guide | Test-driven development | New features, bug fixes | sonnet |
+| code-reviewer | Code review | After writing code | sonnet |
+| build-error-resolver | Fix build errors | When build fails | sonnet |
+| e2e-runner | E2E testing | Critical user flows | sonnet |
+| refactor-cleaner | Dead code cleanup | Code maintenance | sonnet |
+| doc-updater | Documentation | Updating docs | haiku |
+
+Models are set in each agent's frontmatter; don't override them per call. Model routing rules: performance.md.
 
 ## Immediate Agent Usage
 

@@ -8,7 +8,7 @@ tools:
   - Bash
   - Write
   - Edit
-model: opus
+model: haiku
 ---
 # Documentation & Codemap Specialist
 

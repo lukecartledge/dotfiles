@@ -7,7 +7,7 @@ tools:
   - Glob
   - Grep
   - Bash
-model: opus
+model: sonnet
 ---
 
 <!-- Claude port note: Prompt text includes OpenCode-specific references (hooks availability and post-review actions). Kept verbatim per porting requirements. -->
