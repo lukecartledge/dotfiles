@@ -14,7 +14,7 @@
         }
       },
       "oracle": {
-        "model": "github-copilot/gpt-6-astra",
+        "model": "github-copilot/gpt-6.1-sol",
         "skills": ["simplify"],
         "permission": {
           "external_directory": {
@@ -34,7 +34,7 @@
         }
       },
       "designer": {
-        "model": "github-copilot/gemini-3.8-flash",
+        "model": "github-copilot/gemini-4-hydrogen",
         "skills": [],
         "permission": {
           "external_directory": {
@@ -44,7 +44,7 @@
         }
       },
       "fixer": {
-        "model": "github-copilot/claude-sonnet-5.5",
+        "model": "github-copilot/claude-haiku-5.5",
         "skills": [],
         "permission": {
           "external_directory": {
