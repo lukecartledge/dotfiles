@@ -65,14 +65,13 @@ this overrides those tools' built-in defaults.
 
 ### On AG work repos (~/code/onag/)
 
-These repos use the COP Jira project. Branch names and PR titles **must**
-start with the Jira ticket key:
+Prefer a COP Jira ticket key for branch names and PR titles; ask the user for
+one. If none exists, ask which alternative prefix to use and follow the repo's
+conventions.
 
-- Branch format: `COP-XXX/<short-slug>`
-- PR title format: `COP-XXX: <imperative description>`
-- A GitHub Action validates the prefix and auto-links the Jira ticket.
-- Do **not** use Conventional Commit prefixes (`feat(…)`, `chore(…)`) in
-  branch names or PR titles — those are for commit messages only.
+- With a COP key, use branch format `COP-XXX/<short-slug>` and PR title format
+  `COP-XXX: <imperative description>`.
+- Check repository-specific validation; not every repo requires a COP prefix.
 
 ### Personal repos
 
