@@ -15,7 +15,7 @@
       "Read(**/*.secret)"
     ]
   },
-  "model": "opusplan",
+  "model": "opus",
   "hooks": {
     "SessionStart": [
       {
