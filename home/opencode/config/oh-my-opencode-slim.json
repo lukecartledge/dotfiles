@@ -8,8 +8,8 @@
         "skills": ["*"],
         "permission": {
           "external_directory": {
-            "/Users/luke.cartledge/notes/brain": "allow",
-            "/Users/luke.cartledge/notes/brain/*": "allow"
+            "{env:HOME}/notes/brain": "allow",
+            "{env:HOME}/notes/brain/*": "allow"
           }
         }
       },
@@ -18,8 +18,8 @@
         "skills": ["simplify"],
         "permission": {
           "external_directory": {
-            "/Users/luke.cartledge/notes/brain": "allow",
-            "/Users/luke.cartledge/notes/brain/*": "allow"
+            "{env:HOME}/notes/brain": "allow",
+            "{env:HOME}/notes/brain/*": "allow"
           }
         }
       },
@@ -28,8 +28,8 @@
         "skills": [],
         "permission": {
           "external_directory": {
-            "/Users/luke.cartledge/notes/brain": "allow",
-            "/Users/luke.cartledge/notes/brain/*": "allow"
+            "{env:HOME}/notes/brain": "allow",
+            "{env:HOME}/notes/brain/*": "allow"
           }
         }
       },
@@ -38,8 +38,8 @@
         "skills": [],
         "permission": {
           "external_directory": {
-            "/Users/luke.cartledge/notes/brain": "allow",
-            "/Users/luke.cartledge/notes/brain/*": "allow"
+            "{env:HOME}/notes/brain": "allow",
+            "{env:HOME}/notes/brain/*": "allow"
           }
         }
       },
@@ -48,8 +48,8 @@
         "skills": [],
         "permission": {
           "external_directory": {
-            "/Users/luke.cartledge/notes/brain": "allow",
-            "/Users/luke.cartledge/notes/brain/*": "allow"
+            "{env:HOME}/notes/brain": "allow",
+            "{env:HOME}/notes/brain/*": "allow"
           }
         }
       }

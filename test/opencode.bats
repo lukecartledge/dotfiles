@@ -29,3 +29,9 @@ load helpers/setup
   [ "$status" -eq 0 ]
   [ ! -f "$TEST_TMPDIR/npm-args" ]
 }
+
+@test "shared OpenCode configs contain no machine-specific home paths" {
+  run grep -nE '/Users/' "$REPO_ROOT/home/opencode/config/opencode.json" \
+    "$REPO_ROOT/home/opencode/config/oh-my-opencode-slim.json"
+  [ "$status" -eq 1 ]
+}
