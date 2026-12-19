@@ -35,3 +35,14 @@ load helpers/setup
     "$REPO_ROOT/home/opencode/config/oh-my-opencode-slim.json"
   [ "$status" -eq 1 ]
 }
+
+@test "On skills load only through the work overlay" {
+  run node -e '
+    const fs = require("fs");
+    const read = (f) => JSON.parse(fs.readFileSync(process.env.REPO_ROOT + "/home/opencode/config/" + f, "utf8")).skills ?? [];
+    const on = (s) => s.includes("on.com") || s.includes("incident-io");
+    for (const f of ["opencode.json", "opencode.personal.json"]) if (read(f).some(on)) throw Error("On skills in " + f);
+    if (read("opencode.work.json").filter(on).length !== 2) throw Error("On skills missing from work overlay");
+  '
+  [ "$status" -eq 0 ]
+}
