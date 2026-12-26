@@ -50,6 +50,7 @@
     { "action": "todowrite", "resource": "*", "effect": "allow" },
     { "action": "todoread", "resource": "*", "effect": "allow" },
     { "action": "subagent", "resource": "*", "effect": "allow" },
+    { "action": "execute", "resource": "*", "effect": "allow" },
     { "action": "webfetch", "resource": "*", "effect": "allow" },
     { "action": "websearch", "resource": "*", "effect": "allow" },
     { "action": "codesearch", "resource": "*", "effect": "allow" },
