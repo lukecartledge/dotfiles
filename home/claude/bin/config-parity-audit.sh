@@ -358,7 +358,6 @@ EXPECTED_RULES=(
   common/git-workflow.md
   common/testing.md
   common/performance.md
-  common/patterns.md
   common/hooks.md
   common/development-workflow.md
   common/agents.md
