@@ -43,3 +43,5 @@ Temporary Items
 *.sw?
 
 mise.toml
+
+**/.claude/settings.local.json

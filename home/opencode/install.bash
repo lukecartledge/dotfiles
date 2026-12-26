@@ -2,16 +2,19 @@
 #
 # opencode/install.bash - Install the context-mode CLI
 #
-# opencode.json references context-mode as a local MCP
-# server (command: ["context-mode"]). Without the global binary on
-# PATH, opencode cannot connect it and the context-mode routing
-# rules point at tools that don't exist. Installed via npm, so this
-# depends on mise having provisioned node first (mise is processed
-# before opencode in the host PACKAGES order).
+# opencode.json runs context-mode as a local MCP server from
+# /opt/homebrew/lib/node_modules. Without that copy, opencode cannot
+# connect it and the context-mode routing rules point at tools that
+# don't exist. npm here is mise's, whose global prefix is elsewhere, so
+# the prefix is explicit. Depends on mise having provisioned node first
+# (mise is processed before opencode in the host PACKAGES order).
 #
-# Idempotent: skips if the binary is already present.
+# Idempotent: skips if that copy is already present. A context-mode
+# elsewhere on PATH (e.g. a mise shim) does not count.
 
-if command -v context-mode &>/dev/null; then
+CONTEXT_MODE_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
+
+if [[ -f "$CONTEXT_MODE_PREFIX/lib/node_modules/context-mode/cli.bundle.mjs" ]]; then
   success "context-mode already installed"
   return 0 2>/dev/null || exit 0
 fi
@@ -22,8 +25,8 @@ if ! command -v npm &>/dev/null; then
 fi
 
 info "Installing context-mode globally via npm..."
-if npm install -g context-mode &>/dev/null; then
+if npm install -g --prefix "$CONTEXT_MODE_PREFIX" context-mode &>/dev/null; then
   success "context-mode installed"
 else
-  fail "context-mode install failed — run 'npm install -g context-mode' manually"
+  fail "context-mode install failed — run 'npm install -g --prefix $CONTEXT_MODE_PREFIX context-mode' manually"
 fi

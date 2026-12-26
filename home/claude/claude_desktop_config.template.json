@@ -30,7 +30,8 @@
       "_env_note": "No env block needed — requires CONTENTFUL_MANAGEMENT_ACCESS_TOKEN, SPACE_ID, ENVIRONMENT_ID set in launchd (launchctl setenv) so GUI apps inherit them. Claude Desktop does NOT expand ${VAR} shell syntax."
     },
     "context-mode": {
-      "command": "context-mode"
+      "command": "/opt/homebrew/bin/mise",
+      "args": ["exec", "node@lts", "--", "npx", "-y", "context-mode@latest"]
     },
     "obsidian": {
       "command": "npx",
