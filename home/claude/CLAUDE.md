@@ -23,26 +23,3 @@ Skills from the Obsidian vault are surfaced to Claude Code via the `vault` aggre
 Global skills: `~/.claude/skills/`
 Custom skills: `~/notes/brain/40-skills/custom/` (symlinked into Claude via vault plugin)
 Gathered skills: `~/notes/brain/40-skills/gathered/` (symlinked into Claude via vault plugin)
-
-### Workflow commands
-
-- `/user:tdd` — enforce TDD workflow with 80%+ coverage
-- `/user:verify` — run verification loop to validate implementation
-- `/user:new-skill` — scaffold a new skill in the Obsidian vault
-- `/user:new-project` — create a new project in the Obsidian vault, under 20-work/projects/ (work) or 10-personal/<area>/ (personal), with optional per-repo config
-- `/user:save-session` — save session summary to the Obsidian vault
-- `/user:save-prompt` — save a reusable prompt to the Obsidian vault
-
-### MCP tools available
-
-- atlassian — Jira and Confluence
-- contentful — CMS content management
-- github — repo and PR management
-- newrelic — observability and monitoring
-
-### Superpowers
-
-Superpowers plugin provides: brainstorming, TDD, systematic-debugging, writing-plans,
-executing-plans, dispatching-parallel-agents, verification-before-completion, and more.
-Install: `/plugin install superpowers@claude-plugins-official`
-Invoke via `/superpowers:skill-name` or let them auto-trigger from description matching.
