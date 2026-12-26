@@ -5,7 +5,7 @@
 Use the `haiku`, `sonnet` and `opus` aliases, never pinned model IDs.
 
 How Opus gets pulled in:
-- Main session is `opusplan`: Sonnet by default, Opus while in plan mode.
+- Main session is `opus`.
 - The advisor tool is Opus (`advisorModel`). Call it before committing to an approach and before declaring done.
 - Custom agents set their own tier in frontmatter (see agents.md).
 

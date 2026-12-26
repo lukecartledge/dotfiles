@@ -252,7 +252,7 @@ for a in "${EXPECTED_AGENTS[@]}"; do
   in_cc=0; in_oc=0
   [ -f "$CC_AGENTS_DIR/$a.md" ] && in_cc=1
   if command -v jq >/dev/null 2>&1 && [ -f "$OC_CONFIG" ]; then
-    jq -e --arg a "$a" '(.agent // {}) | has($a)' "$OC_CONFIG" >/dev/null 2>&1 && in_oc=1
+    jq -e --arg a "$a" '(.agents // {}) | has($a)' "$OC_CONFIG" >/dev/null 2>&1 && in_oc=1
   else
     in_oc=1  # cannot verify without jq — do not report a false mismatch
   fi
@@ -279,7 +279,8 @@ if command -v jq >/dev/null 2>&1 && [ -f "$OC_CONFIG" ]; then
   while IFS= read -r a; do
     [ -n "$a" ] || continue
     in_list "$a" "${EXPECTED_AGENTS[@]}" || log_warn "$a present in OpenCode but not tracked in EXPECTED_AGENTS"
-  done < <(jq -r '(.agent // {}) | keys[]' "$OC_CONFIG" 2>/dev/null || true)
+  # Entries without a mode only set the model of a built-in agent, such as title.
+  done < <(jq -r '(.agents // {}) | to_entries[] | select(.value.mode) | .key' "$OC_CONFIG" 2>/dev/null || true)
 fi
 
 # 4. Commands — key ported commands present, SKIP list absent
