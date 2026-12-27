@@ -130,6 +130,73 @@ These rules apply to every code change. Bias toward caution over speed — for t
   ```
 - Strong success criteria enable autonomous looping. Weak criteria ("make it work") require clarification — ask for it.
 
+## Code standards
+
+### Coding Style
+
+#### Immutability
+
+Prefer returning new objects to mutating existing ones, because hidden side effects are hard to debug. Where the codebase or framework mutates by convention, such as ActiveRecord, follow it.
+
+#### File Organization
+
+- Keep files focused: 200-400 lines is typical, 800 the most
+- Extract utilities from large modules
+- Organize by feature/domain, not by type
+
+#### Error Handling
+
+- Handle errors that can happen, and never silently swallow one.
+- Give users a clear message, and log the detail on the server.
+
+#### Input Validation
+
+Validate at system boundaries:
+- Validate all user input before processing
+- Use schema-based validation where available
+- Fail fast with clear error messages
+- Never trust external data (API responses, user input, file content)
+
+### Security Guidelines
+
+#### Mandatory Security Checks
+
+Before any commit that changes code (not notes or documentation):
+- [ ] No hardcoded secrets (API keys, passwords, tokens)
+- [ ] All user inputs validated
+- [ ] SQL injection prevention (parameterized queries)
+- [ ] XSS prevention (sanitized HTML)
+- [ ] CSRF protection enabled
+- [ ] Authentication/authorization verified
+- [ ] Rate limiting on all endpoints
+- [ ] Error messages don't leak sensitive data
+
+#### Secret Management
+
+- NEVER hardcode secrets in source code
+- ALWAYS use environment variables or a secret manager
+- Validate that required secrets are present at startup
+- Rotate any secrets that may have been exposed
+
+#### Security Response Protocol
+
+If security issue found:
+1. STOP immediately
+2. Get a security review
+3. Fix CRITICAL issues before continuing
+4. Rotate any exposed secrets
+5. Review entire codebase for similar issues
+
+### Testing Requirements
+
+#### Coverage
+
+Where the repo has a test setup, hold 80% coverage with unit tests, and add integration and end-to-end tests where the change warrants them.
+
+#### Test-Driven Development
+
+Write the test first and watch it fail, then write the minimum code to pass it. Fix the implementation rather than the test, unless the test is wrong.
+
 ## Git discipline
 
 All commits must be **atomic**. Load the `git-atomic-commits` skill whenever committing.

@@ -361,14 +361,11 @@ echo
 echo "── Rules ──"
 RULES_DIR="$HOME/.dotfiles/home/claude/rules"
 EXPECTED_RULES=(
-  common/coding-style.md
   common/git-workflow.md
-  common/testing.md
   common/performance.md
   common/hooks.md
   common/development-workflow.md
   common/agents.md
-  common/security.md
   common/claude-code.md
 )
 for r in "${EXPECTED_RULES[@]}"; do

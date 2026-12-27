@@ -20,3 +20,7 @@ Skills from the Obsidian vault are surfaced to Claude Code via the `vault` aggre
 Global skills: `~/.claude/skills/`
 Custom skills: `~/notes/brain/40-skills/custom/` (symlinked into Claude via vault plugin)
 Gathered skills: `~/notes/brain/40-skills/gathered/` (symlinked into Claude via vault plugin)
+
+### Security review
+
+For security issues, and before code commits, use the **security-reviewer** agent.

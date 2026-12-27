@@ -64,3 +64,12 @@ link_agent_config() {
   run jq -c '.instructions' "$REPO_ROOT/home/opencode/config/opencode.json"
   [ "$output" = '["~/.config/opencode/AGENTS.md","~/notes/brain/00-system/about-me.md","~/.config/opencode/APPEND_SYSTEM.md","instructions/INSTRUCTIONS.md"]' ]
 }
+
+@test "Code standards live in the shared file only" {
+  grep -qx '## Code standards' "$REPO_ROOT/home/shared/AGENTS.md"
+  for f in coding-style security testing; do
+    [ ! -e "$REPO_ROOT/home/claude/rules/common/$f.md" ]
+  done
+  run grep -rE '\.\./common/(coding-style|security|testing)\.md' "$REPO_ROOT/home/claude/rules"
+  [ "$status" -ne 0 ]
+}
