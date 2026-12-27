@@ -23,9 +23,9 @@ link "$HOME_DIR/opencode/config/cli.json" "$HOME/.config/opencode/cli.json"
 link "$HOME_DIR/opencode/config/oh-my-opencode-slim.json" "$HOME/.config/opencode/oh-my-opencode-slim.json"
 
 # Link AGENTS.md (global agent instructions)
-link "$HOME_DIR/shared/agent-instructions-core.md" "$HOME/.config/opencode/AGENTS.md"
+link "$HOME_DIR/shared/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
 
-# OpenCode-only guidance; the shared core instructs agents to read this file.
+# OpenCode-only guidance, loaded through `instructions` in opencode.json.
 link "$HOME_DIR/opencode/config/AGENTS.md" "$HOME/.config/opencode/APPEND_SYSTEM.md"
 
 # Link commands directory (custom slash commands)
@@ -37,8 +37,14 @@ link "$HOME_DIR/opencode/config/prompts" "$HOME/.config/opencode/prompts"
 # Link local V2 plugins directory (auto-discovered local plugins)
 link "$HOME_DIR/opencode/config/plugins" "$HOME/.config/opencode/plugins"
 
-# Link instructions directory (ECC instruction files)
-link "$HOME_DIR/opencode/config/instructions" "$HOME/.config/opencode/instructions"
+# Retire only the legacy link owned by this package; preserve other user files.
+if [[ -L "$HOME/.config/opencode/instructions" ]]; then
+  case "$(readlink "$HOME/.config/opencode/instructions")" in
+    "$HOME_DIR/opencode/config/instructions")
+      backup "$HOME/.config/opencode/instructions"
+      ;;
+  esac
+fi
 
 # Link per-machine MCP overlay
 # Work machines (On-*) get noop overlay; personal machines disable work MCPs

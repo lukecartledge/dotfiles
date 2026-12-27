@@ -16,7 +16,7 @@ if [[ ! -e "$HOME/.omo/omo.jsonc" && ! -L "$HOME/.omo/omo.jsonc" ]]; then
 else
   info "Preserving existing OmO Native config"
 fi
-link "$HOME_DIR/shared/agent-instructions-core.md" "$OMO_AGENT_DIR/AGENTS.md"
+link "$HOME_DIR/shared/AGENTS.md" "$OMO_AGENT_DIR/AGENTS.md"
 
 if [[ "$CURR_HOST" == On-* ]]; then
   link "$HOME_DIR/omo/config/mcp.work.json" "$OMO_AGENT_DIR/mcp.json"

@@ -2,6 +2,8 @@
 
 Personal dev environment. Notes and skills are stored in Obsidian at ~/notes/brain.
 
+@~/notes/brain/00-system/about-me.md
+
 ## Filesystem topology
 
 All configuration and knowledge lives in two managed locations:
@@ -14,12 +16,12 @@ All configuration and knowledge lives in two managed locations:
 
 ## Shared instructions and vault lookup
 
-- This file (`~/.dotfiles/home/shared/agent-instructions-core.md`) is the canonical global instruction source for OpenCode, OMP, and OmO Native. Their global `AGENTS.md` files are symlinks to it. Edit this source for shared rules; do not create divergent copies.
+- This file (`~/.dotfiles/home/shared/AGENTS.md`) is the canonical global instruction source for Claude Code, OpenCode, OMP, and OmO Native. Each tool's global instruction file is a symlink to it. Edit this source for shared rules; do not create divergent copies.
+- Claude Code's runtime-specific guidance lives in `~/.claude/rules/common/claude-code.md`.
 - Before planning or implementing work, look for the relevant project notes, decisions, previous sessions, and reusable skills in `~/notes/brain`. Read only the material relevant to the task; do not ingest the whole vault.
 - Keep durable project knowledge and plans in the vault, using the ownership and plan-storage rules below. Code and machine configuration remain in their repositories.
 - When delegating, include the vault location, relevant note paths, and applicable shared constraints in the worker's brief. Do not assume a child agent inherits the parent's instructions.
 - Before reporting material delegated findings, spot-check them against primary sources; identify claims that could not be verified.
-- In OpenCode (including the OMO plugin), read `~/.config/opencode/APPEND_SYSTEM.md` at the start of a session for runtime-specific guidance. OpenCode V2 loads configured `instructions` alongside discovered `AGENTS.md` files.
 - OMP's runtime-specific guidance lives in `~/.omp/agent/APPEND_SYSTEM.md`; OmO Native's global instructions live at `~/.omo/agent/AGENTS.md`.
 
 ## Projects
@@ -127,6 +129,73 @@ These rules apply to every code change. Bias toward caution over speed — for t
   2. [Step] → verify: [check]
   ```
 - Strong success criteria enable autonomous looping. Weak criteria ("make it work") require clarification — ask for it.
+
+## Code standards
+
+### Coding Style
+
+#### Immutability
+
+Prefer returning new objects to mutating existing ones, because hidden side effects are hard to debug. Where the codebase or framework mutates by convention, such as ActiveRecord, follow it.
+
+#### File Organization
+
+- Keep files focused: 200-400 lines is typical, 800 the most
+- Extract utilities from large modules
+- Organize by feature/domain, not by type
+
+#### Error Handling
+
+- Handle errors that can happen, and never silently swallow one.
+- Give users a clear message, and log the detail on the server.
+
+#### Input Validation
+
+Validate at system boundaries:
+- Validate all user input before processing
+- Use schema-based validation where available
+- Fail fast with clear error messages
+- Never trust external data (API responses, user input, file content)
+
+### Security Guidelines
+
+#### Mandatory Security Checks
+
+Before any commit that changes code (not notes or documentation):
+- [ ] No hardcoded secrets (API keys, passwords, tokens)
+- [ ] All user inputs validated
+- [ ] SQL injection prevention (parameterized queries)
+- [ ] XSS prevention (sanitized HTML)
+- [ ] CSRF protection enabled
+- [ ] Authentication/authorization verified
+- [ ] Rate limiting on all endpoints
+- [ ] Error messages don't leak sensitive data
+
+#### Secret Management
+
+- NEVER hardcode secrets in source code
+- ALWAYS use environment variables or a secret manager
+- Validate that required secrets are present at startup
+- Rotate any secrets that may have been exposed
+
+#### Security Response Protocol
+
+If security issue found:
+1. STOP immediately
+2. Get a security review
+3. Fix CRITICAL issues before continuing
+4. Rotate any exposed secrets
+5. Review entire codebase for similar issues
+
+### Testing Requirements
+
+#### Coverage
+
+Where the repo has a test setup, hold 80% coverage with unit tests, and add integration and end-to-end tests where the change warrants them.
+
+#### Test-Driven Development
+
+Write the test first and watch it fail, then write the minimum code to pass it. Fix the implementation rather than the test, unless the test is wrong.
 
 ## Git discipline
 

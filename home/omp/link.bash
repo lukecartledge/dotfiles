@@ -12,10 +12,16 @@ mkdir -p "$OMP_AGENT_DIR"
 link "$HOME_DIR/omp/config/config.yml" "$OMP_AGENT_DIR/config.yml"
 
 # Shared instructions; omp keeps only one user-level context file
-link "$HOME_DIR/shared/agent-instructions-core.md" "$OMP_AGENT_DIR/AGENTS.md"
+link "$HOME_DIR/shared/AGENTS.md" "$OMP_AGENT_DIR/AGENTS.md"
 
-# ECC instructions opencode loads, as an always-apply sticky rule
-link "$HOME_DIR/opencode/config/instructions/INSTRUCTIONS.md" "$OMP_AGENT_DIR/RULES.md"
+# Retire only the legacy link owned by this package; preserve other user files.
+if [[ -L "$OMP_AGENT_DIR/RULES.md" ]]; then
+  case "$(readlink "$OMP_AGENT_DIR/RULES.md")" in
+    "$HOME_DIR/opencode/config/instructions/INSTRUCTIONS.md")
+      backup "$OMP_AGENT_DIR/RULES.md"
+      ;;
+  esac
+fi
 
 # omp-specific notes appended to the default system prompt
 link "$HOME_DIR/omp/config/APPEND_SYSTEM.md" "$OMP_AGENT_DIR/APPEND_SYSTEM.md"

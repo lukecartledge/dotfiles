@@ -1,6 +1,6 @@
 # OpenCode-specific guidance
 
-Shared rules live in `~/.dotfiles/home/shared/agent-instructions-core.md`, linked
+Shared rules live in `~/.dotfiles/home/shared/AGENTS.md`, linked
 as `~/.config/opencode/AGENTS.md`. This supplement is linked as
 `~/.config/opencode/APPEND_SYSTEM.md`; do not duplicate shared rules here.
 

@@ -327,23 +327,29 @@ fi
 # 6. Instruction source — shared core referenced by both tools
 echo
 echo "── Instructions ──"
-if [ -f "$HOME/.dotfiles/home/shared/agent-instructions-core.md" ]; then
+if [ -f "$HOME/.dotfiles/home/shared/AGENTS.md" ]; then
   log_pass "Shared core exists"
 else
-  log_fail "Shared core missing: $HOME/.dotfiles/home/shared/agent-instructions-core.md"
+  log_fail "Shared core missing: $HOME/.dotfiles/home/shared/AGENTS.md"
 fi
 
-if grep -q 'agent-instructions-core' "$HOME/.dotfiles/home/claude/CLAUDE.md" 2>/dev/null; then
-  log_pass "CLAUDE.md @imports shared core"
+if grep -q 'shared/AGENTS.md' "$HOME/.dotfiles/home/claude/link.bash" 2>/dev/null; then
+  log_pass "Claude Code links the shared file"
 else
-  log_fail "CLAUDE.md does not import shared core"
+  log_fail "claude/link.bash does not link the shared file"
+fi
+
+if grep -qxF '@~/notes/brain/00-system/about-me.md' "$HOME/.dotfiles/home/shared/AGENTS.md" 2>/dev/null; then
+  log_pass "Shared file imports about-me"
+else
+  log_fail "Shared file does not import about-me"
 fi
 
 if command -v jq >/dev/null 2>&1; then
-  if jq -e '.instructions | map(test("agent-instructions-core")) | any' "$HOME/.dotfiles/home/opencode/config/opencode.json" >/dev/null 2>&1; then
-    log_pass "opencode.json references shared core"
+  if jq -e '.instructions as $i | ["~/.config/opencode/AGENTS.md", "~/notes/brain/00-system/about-me.md"] | all(. as $p | $i | index($p))' "$HOME/.dotfiles/home/opencode/config/opencode.json" >/dev/null 2>&1; then
+    log_pass "opencode.json loads the shared file and about-me"
   else
-    log_fail "opencode.json does not reference shared core"
+    log_fail "opencode.json does not load the shared file and about-me"
   fi
 else
   log_warn "jq not installed — skipping opencode instruction reference check"
@@ -355,14 +361,12 @@ echo
 echo "── Rules ──"
 RULES_DIR="$HOME/.dotfiles/home/claude/rules"
 EXPECTED_RULES=(
-  common/coding-style.md
   common/git-workflow.md
-  common/testing.md
   common/performance.md
   common/hooks.md
   common/development-workflow.md
   common/agents.md
-  common/security.md
+  common/claude-code.md
 )
 for r in "${EXPECTED_RULES[@]}"; do
   if [ -f "$RULES_DIR/$r" ]; then

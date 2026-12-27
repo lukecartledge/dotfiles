@@ -42,8 +42,8 @@ for existing in "$PLUGIN_DIR/skills"/*; do
   fi
 done
 
-# Link the adapted CLAUDE.md (Claude Code reads this at session start)
-link "$HOME_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+# Link the shared instructions as CLAUDE.md (Claude Code has no user-level AGENTS.md)
+link "$HOME_DIR/shared/AGENTS.md" "$HOME/.claude/CLAUDE.md"
 
 # Settings
 link "$HOME_DIR/claude/settings.json" "$HOME/.claude/settings.json"

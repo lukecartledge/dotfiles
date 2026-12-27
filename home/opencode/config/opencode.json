@@ -1,9 +1,9 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "instructions": [
-    "~/.dotfiles/home/shared/agent-instructions-core.md",
     "~/.config/opencode/AGENTS.md",
-    "instructions/INSTRUCTIONS.md"
+    "~/notes/brain/00-system/about-me.md",
+    "~/.config/opencode/APPEND_SYSTEM.md"
   ],
   "plugins": [
     "superpowers@git+https://github.com/obra/superpowers.git",
