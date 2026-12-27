@@ -3,8 +3,7 @@
   "instructions": [
     "~/.config/opencode/AGENTS.md",
     "~/notes/brain/00-system/about-me.md",
-    "~/.config/opencode/APPEND_SYSTEM.md",
-    "instructions/INSTRUCTIONS.md"
+    "~/.config/opencode/APPEND_SYSTEM.md"
   ],
   "plugins": [
     "superpowers@git+https://github.com/obra/superpowers.git",

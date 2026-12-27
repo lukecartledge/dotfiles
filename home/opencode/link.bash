@@ -37,8 +37,14 @@ link "$HOME_DIR/opencode/config/prompts" "$HOME/.config/opencode/prompts"
 # Link local V2 plugins directory (auto-discovered local plugins)
 link "$HOME_DIR/opencode/config/plugins" "$HOME/.config/opencode/plugins"
 
-# Link instructions directory (ECC instruction files)
-link "$HOME_DIR/opencode/config/instructions" "$HOME/.config/opencode/instructions"
+# Retire only the legacy link owned by this package; preserve other user files.
+if [[ -L "$HOME/.config/opencode/instructions" ]]; then
+  case "$(readlink "$HOME/.config/opencode/instructions")" in
+    "$HOME_DIR/opencode/config/instructions")
+      backup "$HOME/.config/opencode/instructions"
+      ;;
+  esac
+fi
 
 # Link per-machine MCP overlay
 # Work machines (On-*) get noop overlay; personal machines disable work MCPs

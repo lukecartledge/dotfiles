@@ -62,7 +62,7 @@ link_agent_config() {
 
 @test "OpenCode loads the shared file, about-me and its own notes once" {
   run jq -c '.instructions' "$REPO_ROOT/home/opencode/config/opencode.json"
-  [ "$output" = '["~/.config/opencode/AGENTS.md","~/notes/brain/00-system/about-me.md","~/.config/opencode/APPEND_SYSTEM.md","instructions/INSTRUCTIONS.md"]' ]
+  [ "$output" = '["~/.config/opencode/AGENTS.md","~/notes/brain/00-system/about-me.md","~/.config/opencode/APPEND_SYSTEM.md"]' ]
 }
 
 @test "Code standards live in the shared file only" {
@@ -72,4 +72,28 @@ link_agent_config() {
   done
   run grep -rE '\.\./common/(coding-style|security|testing)\.md' "$REPO_ROOT/home/claude/rules"
   [ "$status" -ne 0 ]
+}
+
+@test "Linking retires the old instruction links once" {
+  mkdir -p "$HOME/.config/opencode" "$HOME/.omp/agent"
+  ln -s "$REPO_ROOT/home/opencode/config/instructions" "$HOME/.config/opencode/instructions"
+  ln -s "$REPO_ROOT/home/opencode/config/instructions/INSTRUCTIONS.md" "$HOME/.omp/agent/RULES.md"
+  for _ in 1 2; do
+    link_agent_config opencode
+    link_agent_config omp
+  done
+  [ ! -L "$HOME/.config/opencode/instructions" ]
+  [ ! -L "$HOME/.omp/agent/RULES.md" ]
+  [ "$(find "$HOME" -name 'RULES.md.backup.*' | wc -l)" -eq 1 ]
+  [ "$(find "$HOME" -name 'instructions.backup.*' | wc -l)" -eq 1 ]
+}
+
+@test "Linking keeps a user's own rules" {
+  mkdir -p "$HOME/.config/opencode/instructions" "$HOME/.omp/agent"
+  echo mine > "$HOME/.omp/agent/RULES.md"
+  link_agent_config opencode
+  link_agent_config omp
+  [ ! -L "$HOME/.config/opencode/instructions" ]
+  [ -d "$HOME/.config/opencode/instructions" ]
+  [ "$(cat "$HOME/.omp/agent/RULES.md")" = mine ]
 }
