@@ -59,3 +59,8 @@ link_agent_config() {
   run grep -q 'github-copilot/' "$REPO_ROOT/home/shared/AGENTS.md"
   [ "$status" -ne 0 ]
 }
+
+@test "OpenCode loads the shared file, about-me and its own notes once" {
+  run jq -c '.instructions' "$REPO_ROOT/home/opencode/config/opencode.json"
+  [ "$output" = '["~/.config/opencode/AGENTS.md","~/notes/brain/00-system/about-me.md","~/.config/opencode/APPEND_SYSTEM.md","instructions/INSTRUCTIONS.md"]' ]
+}

@@ -346,10 +346,10 @@ else
 fi
 
 if command -v jq >/dev/null 2>&1; then
-  if jq -e '.instructions | map(test("shared/AGENTS\\.md")) | any' "$HOME/.dotfiles/home/opencode/config/opencode.json" >/dev/null 2>&1; then
-    log_pass "opencode.json references shared core"
+  if jq -e '.instructions as $i | ["~/.config/opencode/AGENTS.md", "~/notes/brain/00-system/about-me.md"] | all(. as $p | $i | index($p))' "$HOME/.dotfiles/home/opencode/config/opencode.json" >/dev/null 2>&1; then
+    log_pass "opencode.json loads the shared file and about-me"
   else
-    log_fail "opencode.json does not reference shared core"
+    log_fail "opencode.json does not load the shared file and about-me"
   fi
 else
   log_warn "jq not installed — skipping opencode instruction reference check"
