@@ -14,6 +14,6 @@ After changing profiles or links, run `/mcp reload`, then `/mcp list`.
 Enabling a server does not authenticate it; use `/mcp reauth <name>` when OAuth
 is required. Credentials stay in OMP's runtime auth storage, not dotfiles.
 
-Shared instructions come from `home/shared/agent-instructions-core.md`.
+Shared instructions come from `home/shared/AGENTS.md`.
 Organisation and vault skills are selected through `skills.customDirectories`
 in `config/config.yml`.

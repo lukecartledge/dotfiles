@@ -1,4 +1,4 @@
-@~/.dotfiles/home/shared/agent-instructions-core.md
+@~/.dotfiles/home/shared/AGENTS.md
 @~/notes/brain/00-system/about-me.md
 
 ## Claude Code–specific

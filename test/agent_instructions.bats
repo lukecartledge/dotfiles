@@ -11,17 +11,17 @@ link_agent_config() {
 
 @test "OpenCode global instructions link to the shared core" {
   link_agent_config opencode
-  [ "$(readlink "$HOME/.config/opencode/AGENTS.md")" = "$REPO_ROOT/home/shared/agent-instructions-core.md" ]
+  [ "$(readlink "$HOME/.config/opencode/AGENTS.md")" = "$REPO_ROOT/home/shared/AGENTS.md" ]
 }
 
 @test "OMP global instructions link to the shared core" {
   link_agent_config omp
-  [ "$(readlink "$HOME/.omp/agent/AGENTS.md")" = "$REPO_ROOT/home/shared/agent-instructions-core.md" ]
+  [ "$(readlink "$HOME/.omp/agent/AGENTS.md")" = "$REPO_ROOT/home/shared/AGENTS.md" ]
 }
 
 @test "OmO Native global instructions link to the shared core" {
   link_agent_config omo
-  [ "$(readlink "$HOME/.omo/agent/AGENTS.md")" = "$REPO_ROOT/home/shared/agent-instructions-core.md" ]
+  [ "$(readlink "$HOME/.omo/agent/AGENTS.md")" = "$REPO_ROOT/home/shared/AGENTS.md" ]
 }
 
 @test "OpenCode keeps its runtime guidance separate from the shared core" {

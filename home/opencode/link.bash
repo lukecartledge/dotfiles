@@ -23,7 +23,7 @@ link "$HOME_DIR/opencode/config/cli.json" "$HOME/.config/opencode/cli.json"
 link "$HOME_DIR/opencode/config/oh-my-opencode-slim.json" "$HOME/.config/opencode/oh-my-opencode-slim.json"
 
 # Link AGENTS.md (global agent instructions)
-link "$HOME_DIR/shared/agent-instructions-core.md" "$HOME/.config/opencode/AGENTS.md"
+link "$HOME_DIR/shared/AGENTS.md" "$HOME/.config/opencode/AGENTS.md"
 
 # OpenCode-only guidance; the shared core instructs agents to read this file.
 link "$HOME_DIR/opencode/config/AGENTS.md" "$HOME/.config/opencode/APPEND_SYSTEM.md"

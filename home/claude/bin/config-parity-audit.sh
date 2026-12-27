@@ -327,20 +327,20 @@ fi
 # 6. Instruction source — shared core referenced by both tools
 echo
 echo "── Instructions ──"
-if [ -f "$HOME/.dotfiles/home/shared/agent-instructions-core.md" ]; then
+if [ -f "$HOME/.dotfiles/home/shared/AGENTS.md" ]; then
   log_pass "Shared core exists"
 else
-  log_fail "Shared core missing: $HOME/.dotfiles/home/shared/agent-instructions-core.md"
+  log_fail "Shared core missing: $HOME/.dotfiles/home/shared/AGENTS.md"
 fi
 
-if grep -q 'agent-instructions-core' "$HOME/.dotfiles/home/claude/CLAUDE.md" 2>/dev/null; then
+if grep -q 'shared/AGENTS.md' "$HOME/.dotfiles/home/claude/CLAUDE.md" 2>/dev/null; then
   log_pass "CLAUDE.md @imports shared core"
 else
   log_fail "CLAUDE.md does not import shared core"
 fi
 
 if command -v jq >/dev/null 2>&1; then
-  if jq -e '.instructions | map(test("agent-instructions-core")) | any' "$HOME/.dotfiles/home/opencode/config/opencode.json" >/dev/null 2>&1; then
+  if jq -e '.instructions | map(test("shared/AGENTS\\.md")) | any' "$HOME/.dotfiles/home/opencode/config/opencode.json" >/dev/null 2>&1; then
     log_pass "opencode.json references shared core"
   else
     log_fail "opencode.json does not reference shared core"

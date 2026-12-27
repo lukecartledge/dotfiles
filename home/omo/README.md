@@ -7,7 +7,7 @@ run `omo update` to update it.
 
 ## Canonical files
 
-- Shared instructions: `home/shared/agent-instructions-core.md`.
+- Shared instructions: `home/shared/AGENTS.md`.
 - Initial OMO settings: `home/omo/config/omo.jsonc`.
 - Active Native settings: `~/.omo/omo.jsonc` (regular file, deliberately not symlinked).
 - Native MCP profiles: `home/omo/config/mcp.{work,personal}.json`.
