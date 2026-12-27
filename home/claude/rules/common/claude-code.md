@@ -1,7 +1,4 @@
-@~/.dotfiles/home/shared/AGENTS.md
-@~/notes/brain/00-system/about-me.md
-
-## Claude Code–specific
+# Claude Code–specific
 
 ### Provider
 
@@ -14,7 +11,7 @@ Do NOT use `github-copilot/` prefixes — those are OpenCode-only.
 
 ### Filesystem paths
 
-Claude Code config lives at `~/.dotfiles/home/claude/` and is symlinked into `~/.claude/` by the dotfiles `link.bash` script. When editing CLAUDE.md, edit the symlinked file.
+Claude Code config lives at `~/.dotfiles/home/claude/` and is symlinked into `~/.claude/` by the dotfiles `link.bash` script. Global instructions are `home/shared/AGENTS.md`, linked as `~/.claude/CLAUDE.md`; Claude-only notes are in `rules/common/claude-code.md`.
 
 Skills from the Obsidian vault are surfaced to Claude Code via the `vault` aggregator plugin at `~/.claude/skills/vault/skills/{skill-name}/`.
 

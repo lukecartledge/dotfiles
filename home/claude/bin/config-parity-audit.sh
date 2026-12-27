@@ -333,10 +333,16 @@ else
   log_fail "Shared core missing: $HOME/.dotfiles/home/shared/AGENTS.md"
 fi
 
-if grep -q 'shared/AGENTS.md' "$HOME/.dotfiles/home/claude/CLAUDE.md" 2>/dev/null; then
-  log_pass "CLAUDE.md @imports shared core"
+if grep -q 'shared/AGENTS.md' "$HOME/.dotfiles/home/claude/link.bash" 2>/dev/null; then
+  log_pass "Claude Code links the shared file"
 else
-  log_fail "CLAUDE.md does not import shared core"
+  log_fail "claude/link.bash does not link the shared file"
+fi
+
+if grep -qxF '@~/notes/brain/00-system/about-me.md' "$HOME/.dotfiles/home/shared/AGENTS.md" 2>/dev/null; then
+  log_pass "Shared file imports about-me"
+else
+  log_fail "Shared file does not import about-me"
 fi
 
 if command -v jq >/dev/null 2>&1; then
@@ -363,6 +369,7 @@ EXPECTED_RULES=(
   common/development-workflow.md
   common/agents.md
   common/security.md
+  common/claude-code.md
 )
 for r in "${EXPECTED_RULES[@]}"; do
   if [ -f "$RULES_DIR/$r" ]; then

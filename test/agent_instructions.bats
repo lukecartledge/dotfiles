@@ -43,3 +43,19 @@ link_agent_config() {
   link_agent_config omo
   cmp "$HOME/.omo/omo.jsonc" "$TEST_TMPDIR/expected.jsonc"
 }
+
+@test "Claude Code global instructions link to the shared file" {
+  link_agent_config claude
+  [ "$(readlink "$HOME/.claude/CLAUDE.md")" = "$REPO_ROOT/home/shared/AGENTS.md" ]
+}
+
+@test "Shared instructions import about-me" {
+  run grep -xF '@~/notes/brain/00-system/about-me.md' "$REPO_ROOT/home/shared/AGENTS.md"
+  [ "$status" -eq 0 ]
+}
+
+@test "Claude-only notes stay out of the shared file" {
+  [ -f "$REPO_ROOT/home/claude/rules/common/claude-code.md" ]
+  run grep -q 'github-copilot/' "$REPO_ROOT/home/shared/AGENTS.md"
+  [ "$status" -ne 0 ]
+}
