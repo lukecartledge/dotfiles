@@ -7,7 +7,8 @@
   ],
   "plugins": [
     "superpowers@git+https://github.com/obra/superpowers.git",
-    "oh-my-opencode-slim@3.0.5"
+    "oh-my-opencode-slim@3.0.5",
+    "/opt/homebrew/lib/node_modules/context-mode"
   ],
   "update": "auto",
   "model": "github-copilot/gpt-6.1-terra",
@@ -333,13 +334,6 @@
         "type": "remote",
         "url": "https://mcp.exa.ai/mcp?tools=web_search_exa",
         "oauth": false
-      },
-      "context-mode": {
-        "type": "local",
-        "command": [
-          "{env:HOME}/.local/share/mise/installs/node/22/bin/node",
-          "/opt/homebrew/lib/node_modules/context-mode/cli.bundle.mjs"
-        ]
       },
       "atlassian": {
         "type": "remote",

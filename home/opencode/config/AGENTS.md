@@ -42,9 +42,9 @@ as `~/.config/opencode/AGENTS.md`. This supplement is linked as
 
 Use context-mode when its tools are available to avoid flooding the context window.
 
-- Do not use shell `curl`/`wget` or inline HTTP requests. Use context-mode's fetch/index or sandbox execution tools.
-- For large command output, prefer `ctx_batch_execute` or `ctx_execute`; use `ctx_search` for follow-up questions.
-- Read files normally when editing. For analysis/summarisation, prefer `ctx_execute_file`.
+- Do not use shell `curl`/`wget` or inline HTTP requests. Use `ctx_index` (with `url`) or `ctx_execute`.
+- For large command output, prefer `ctx_batch` or `ctx_execute`; use `ctx_search` for follow-up questions.
+- Read files normally when editing. For analysis/summarisation, prefer `ctx_execute` with `file` set.
 - Route large grep/search results through sandbox execution.
-- Prefer fetch-and-index then search for web content.
+- Prefer `ctx_index` (with `url`) then `ctx_search` for web content.
 - If context-mode tools are absent, report the gap and use available native tools with bounded output. Never call invented or unavailable tool names.

@@ -18,7 +18,7 @@ load helpers/setup
 
 @test "context-mode install is skipped when the configured copy exists" {
   mkdir -p "$TEST_TMPDIR/bin" "$TEST_TMPDIR/brew/lib/node_modules/context-mode"
-  touch "$TEST_TMPDIR/brew/lib/node_modules/context-mode/cli.bundle.mjs"
+  touch "$TEST_TMPDIR/brew/lib/node_modules/context-mode/cli.mjs"
   printf '#!/bin/sh\necho "$@" > "%s/npm-args"\n' "$TEST_TMPDIR" > "$TEST_TMPDIR/bin/npm"
   chmod +x "$TEST_TMPDIR/bin/npm"
 
